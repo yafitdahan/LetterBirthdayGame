@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>יום הולדת לאות</title>
+    <meta
+      name="description"
+      content="משחק לימודי חגיגי לילדים שעולים לכיתה א עם אות יומית, שאלות זיהוי, צלילי הצלחה ושגיאה וקונפטי."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Fredoka:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">מסיבת אותיות לקטנטנים</p>
+          <h1>היום חוגגים יום הולדת לאות <span id="daily-letter">א</span></h1>
+          <p class="hero-text" id="daily-message">
+            היום נלמד להכיר את האות, נקשיב, נחפש ונחגוג יחד.
+          </p>
+          <div class="hero-actions">
+            <button id="new-round-button" class="primary-button" type="button">
+              אתגר חדש
+            </button>
+            <button id="hear-letter-button" class="secondary-button" type="button">
+              להקשיב לאות
+            </button>
+          </div>
+          <p class="sound-helper">
+            לחצו על כפתור ההקשבה כדי לשמוע את שם האות ולראות שהיא מתעוררת.
+          </p>
+          <div id="sound-status" class="sound-status" aria-live="polite">
+            האות מחכה שנלחץ עליה יחד.
+          </div>
+        </div>
+
+        <div class="birthday-badge">
+          <span class="badge-label">אות היום</span>
+          <strong id="badge-letter">א</strong>
+          <small id="badge-word">א כמו אבטיח</small>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="panel challenge-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">האתגר של היום</p>
+            <h2 id="challenge-title">מצאו את האות שחוגגת היום</h2>
+            <p id="challenge-instruction">
+              לחצו על האות הנכונה מתוך כל האותיות שעל המסך.
+            </p>
+          </div>
+
+          <div id="feedback-banner" class="feedback-banner" aria-live="polite">
+            בואו נתחיל. מי מזהה את אות היום?
+          </div>
+
+          <div id="letter-grid" class="letter-grid" aria-label="לוח אותיות"></div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="stat-card">
+            <span>ניקוד</span>
+            <strong id="score-value">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>רצף הצלחות</span>
+            <strong id="streak-value">0</strong>
+          </div>
+
+          <div class="info-card">
+            <h3>חידת בונוס</h3>
+            <p id="bonus-question">איזו מילה מתחילה באות של היום?</p>
+            <div id="bonus-options" class="bonus-options"></div>
+          </div>
+
+          <div class="info-card sound-card">
+            <h3>פינת ההקשבה</h3>
+            <button id="sound-card-button" class="sound-card-button" type="button">
+              <span class="sound-card-letter" id="sound-card-letter">א</span>
+              <span class="sound-card-text">לוחצים ושומעים</span>
+            </button>
+          </div>
+
+          <div class="info-card tips-card">
+            <h3>רעיון להורים ולמורים</h3>
+            <p>
+              אחרי הצלחה אפשר לבקש מהילד למצוא בבית חפץ שמתחיל באות של היום.
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
