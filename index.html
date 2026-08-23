@@ -2,11 +2,14 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>יום הולדת לאות</title>
     <meta
       name="description"
-      content="משחק לימודי חגיגי לילדים שעולים לכיתה א עם אות יומית, שאלות זיהוי, צלילי הצלחה ושגיאה וקונפטי."
+      content="משחק אותיות חגיגי לילדים עם השמעת אות, מסיבת מילים ואתגרי כיף סביב אות היום."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,72 +20,91 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
+    <div class="party-shell">
       <header class="hero-card">
         <div class="hero-copy">
-          <p class="eyebrow">מסיבת אותיות לקטנטנים</p>
-          <h1>היום חוגגים יום הולדת לאות <span id="daily-letter">א</span></h1>
+          <p class="eyebrow">מסיבת האותיות הכי שמחה</p>
+          <h1>
+            היום חוגגים לאות
+            <span id="daily-letter">א</span>
+          </h1>
           <p class="hero-text" id="daily-message">
-            היום נלמד להכיר את האות, נקשיב, נחפש ונחגוג יחד.
+            מחפשים את האות, שומעים אותה, ואוספים מילים חדשות למסיבה.
           </p>
+
           <div class="hero-actions">
             <button id="new-round-button" class="primary-button" type="button">
-              אתגר חדש
+              חגיגה חדשה
             </button>
             <button id="hear-letter-button" class="secondary-button" type="button">
-              להקשיב לאות
+              לשמוע את האות
             </button>
           </div>
-          <p class="sound-helper">
-            לחצו על כפתור ההקשבה כדי לשמוע את שם האות ולראות שהיא מתעוררת.
-          </p>
-          <div id="sound-status" class="sound-status" aria-live="polite">
-            האות מחכה שנלחץ עליה יחד.
+
+          <div class="sound-status" id="sound-status" aria-live="polite">
+            נלחץ ונשמע איך נשמעת האות של היום.
+          </div>
+
+          <div class="mode-strip" aria-label="משחקי האות">
+            <button class="mode-button" data-target="letter-party" type="button">
+              מצא את האות
+            </button>
+            <button class="mode-button" data-target="word-parade" type="button">
+              רכבת מילים
+            </button>
+            <button class="mode-button" data-target="word-builder" type="button">
+              בונים מילה
+            </button>
           </div>
         </div>
 
-        <div class="birthday-badge">
-          <span class="badge-label">אות היום</span>
-          <strong id="badge-letter">א</strong>
-          <small id="badge-word">א כמו אבטיח</small>
+        <div class="birthday-stage">
+          <div class="garland" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="birthday-badge">
+            <span class="badge-label">אות היום</span>
+            <strong id="badge-letter">א</strong>
+            <small id="badge-word">א כמו אבטיח</small>
+          </div>
+
+          <div class="sticker-ribbon">
+            <span class="ribbon-label">מילות המסיבה</span>
+            <div id="word-ribbon" class="ribbon-words"></div>
+          </div>
         </div>
       </header>
 
-      <main class="game-layout">
-        <section class="panel challenge-panel">
+      <main class="party-layout">
+        <section id="letter-party" class="panel challenge-panel">
           <div class="panel-heading">
-            <p class="panel-kicker">האתגר של היום</p>
-            <h2 id="challenge-title">מצאו את האות שחוגגת היום</h2>
+            <p class="panel-kicker">משחק 1</p>
+            <h2 id="challenge-title">מוצאים את האות שחוגגת</h2>
             <p id="challenge-instruction">
-              לחצו על האות הנכונה מתוך כל האותיות שעל המסך.
+              לחצו על האות הנכונה מבין כל הכרטיסים שהתפזרו במסיבה.
             </p>
           </div>
 
           <div id="feedback-banner" class="feedback-banner" aria-live="polite">
-            בואו נתחיל. מי מזהה את אות היום?
+            בואו נתחיל. מי תמצא את אות היום ראשונה?
           </div>
 
           <div id="letter-grid" class="letter-grid" aria-label="לוח אותיות"></div>
         </section>
 
-        <aside class="panel side-panel">
-          <div class="stat-card">
-            <span>ניקוד</span>
+        <aside class="party-sidebar">
+          <div class="reward-card">
+            <span>כוכבי מסיבה</span>
             <strong id="score-value">0</strong>
           </div>
 
-          <div class="stat-card">
-            <span>רצף הצלחות</span>
+          <div class="reward-card">
+            <span>רצף חגיגות</span>
             <strong id="streak-value">0</strong>
           </div>
 
-          <div class="info-card">
-            <h3>חידת בונוס</h3>
-            <p id="bonus-question">איזו מילה מתחילה באות של היום?</p>
-            <div id="bonus-options" class="bonus-options"></div>
-          </div>
-
-          <div class="info-card sound-card">
+          <div class="sound-card">
             <h3>פינת ההקשבה</h3>
             <button id="sound-card-button" class="sound-card-button" type="button">
               <span class="sound-card-letter" id="sound-card-letter">א</span>
@@ -90,14 +112,60 @@
             </button>
           </div>
 
-          <div class="info-card tips-card">
-            <h3>רעיון להורים ולמורים</h3>
-            <p>
-              אחרי הצלחה אפשר לבקש מהילד למצוא בבית חפץ שמתחיל באות של היום.
+          <div class="sticker-card">
+            <h3>מדבקות של האות</h3>
+            <div id="word-stickers" class="word-stickers"></div>
+          </div>
+
+          <div class="tips-card">
+            <h3>רעיון קטן להמשך</h3>
+            <p id="grownup-tip">
+              אחרי המשחק אפשר לבקש מהילדה למצוא בבית עוד מילה שמתחילה באות של
+              היום.
             </p>
           </div>
         </aside>
       </main>
+
+      <section class="mini-games-grid">
+        <article id="word-parade" class="panel mini-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">משחק 2</p>
+            <h2>רכבת המילים של האות</h2>
+            <p id="word-parade-instruction">
+              לחצו על שתי מילים שמתחילות באות שחוגגת היום.
+            </p>
+          </div>
+
+          <div
+            id="word-parade-feedback"
+            class="mini-feedback"
+            aria-live="polite"
+          >
+            בחרו את שתי המילים הנכונות לרכבת.
+          </div>
+
+          <div id="word-parade-grid" class="word-parade-grid"></div>
+        </article>
+
+        <article id="word-builder" class="panel mini-panel">
+          <div class="panel-heading">
+            <p class="panel-kicker">משחק 3</p>
+            <h2>בונים מילה חגיגית</h2>
+            <p id="builder-instruction">
+              איזו אות חסרה בתחילת המילה? לחצו על האות שתשלים אותה.
+            </p>
+          </div>
+
+          <div class="builder-word" id="builder-word" aria-live="polite"></div>
+
+          <div id="builder-options" class="builder-options"></div>
+
+          <div id="builder-feedback" class="mini-feedback" aria-live="polite">
+            מי תדע להשלים את המילה של האות?
+          </div>
+        </article>
+      </section>
     </div>
 
     <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
