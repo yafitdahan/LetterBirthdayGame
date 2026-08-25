@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
-    <meta name="theme-color" content="#52c8f2" />
+    <meta name="theme-color" content="#4bc7ee" />
     <title>יום הולדת לאות</title>
-    <meta name="description" content="משחק הכנה לכיתה א׳: חוגגים ולומדים את אותיות האלף־בית." />
+    <meta name="description" content="משחק הכנה לכיתה א׳: מסע אותיות אישי, צבעוני וחגיגי." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet" />
@@ -14,104 +14,151 @@
   <body>
     <main id="app" class="app-shell" aria-live="polite">
       <section class="screen welcome-screen is-active" data-screen="welcome">
-        <div class="sky-decor" aria-hidden="true">
-          <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
-          <span class="float-balloon balloon-pink">א</span><span class="float-balloon balloon-yellow">★</span>
-        </div>
-        <div class="welcome-card">
-          <div class="cake-hero" aria-hidden="true"><span>א</span><i></i><b></b></div>
-          <p class="eyebrow">מוכנים למסיבה?</p>
-          <h1>יום הולדת <span>לאות</span></h1>
-          <p>משחקים, חוגגים ולומדים את האותיות!</p>
-          <button class="big-button pink-button" data-action="start">בואו נשחק! <span>▶</span></button>
+        <div class="sky-decor" aria-hidden="true"><span class="cloud one"></span><span class="cloud two"></span><span class="hero-balloon pink">א</span><span class="hero-balloon yellow">★</span></div>
+        <div class="welcome-card glass-card">
+          <div class="cake-mascot" aria-hidden="true"><span>א</span><i></i><b></b></div>
+          <p class="eyebrow">המסע שלך לכיתה א׳</p>
+          <h1>יום הולדת <em>לאות</em></h1>
+          <p>משחקים, אוספים כוכבים וחוגגים!</p>
+          <button class="big-button pink-button" data-action="welcome-next">בואו נתחיל <span>▶</span></button>
+          <small class="local-note">🔒 החשבון נשמר במכשיר הזה בלבד</small>
         </div>
       </section>
 
-      <section class="screen map-screen" data-screen="map">
-        <header class="game-header">
-          <button class="round-button" data-action="home" aria-label="חזרה להתחלה">⌂</button>
-          <div class="header-title"><small>ברוכים הבאים אל</small><strong>ארץ האותיות</strong></div>
-          <button class="round-button sound-toggle" data-action="sound" aria-label="הפעלת קול">🔊</button>
+      <section class="screen auth-screen" data-screen="auth">
+        <button class="corner-button" data-action="welcome">→</button>
+        <div class="auth-shell glass-card">
+          <div class="auth-mascots" aria-hidden="true">🦁 🎈 🦄</div>
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab is-active" data-auth-tab="login" role="tab">כניסה</button>
+            <button class="auth-tab" data-auth-tab="register" role="tab">הרשמה</button>
+          </div>
+          <form id="login-form" class="auth-form is-active" data-auth-panel="login">
+            <h2>כיף שחזרת!</h2><p>המסיבה שלך מחכה</p>
+            <label><span>שם משתמש</span><input name="username" autocomplete="username" required /></label>
+            <label><span>סיסמה</span><span class="password-field"><input name="password" type="password" autocomplete="current-password" required /><button type="button" data-toggle-password aria-label="הצגת סיסמה">👁️</button></span></label>
+            <button class="big-button pink-button" type="submit">נכנסים למסיבה</button>
+          </form>
+          <form id="register-form" class="auth-form" data-auth-panel="register">
+            <h2>יוצרים מסע חדש</h2><p>החשבון יישמר רק במכשיר הזה</p>
+            <label><span>שם משתמש</span><input name="username" minlength="3" autocomplete="username" required /></label>
+            <label><span>שם הילד או כינוי</span><input name="childName" maxlength="16" required /></label>
+            <label><span>סיסמה</span><span class="password-field"><input name="password" type="password" minlength="6" autocomplete="new-password" required /><button type="button" data-toggle-password aria-label="הצגת סיסמה">👁️</button></span></label>
+            <label><span>אימות סיסמה</span><span class="password-field"><input name="confirmPassword" type="password" minlength="6" autocomplete="new-password" required /><button type="button" data-toggle-password aria-label="הצגת סיסמה">👁️</button></span></label>
+            <fieldset><legend>בוחרים חבר למסע</legend><div id="register-avatars" class="avatar-picker"></div></fieldset>
+            <button class="big-button pink-button" type="submit">יוצרים ויוצאים לדרך</button>
+          </form>
+          <p id="auth-error" class="form-error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="screen dashboard-screen" data-screen="dashboard">
+        <header class="topbar">
+          <button class="avatar-button" data-action="avatar" aria-label="בחירת אווטאר"><span data-avatar>🦁</span></button>
+          <div class="topbar-copy"><small>יום נפלא ללמוד!</small><strong id="hello-child">שלום!</strong></div>
+          <button class="icon-button" data-action="sound" aria-label="הפעלת קול">🔊</button>
         </header>
-        <div class="map-intro">
-          <span class="map-mascot" aria-hidden="true">🎈</span>
-          <div><h2>מי חוגגת היום?</h2><p>לחצו על האות הזוהרת</p></div>
+        <div class="profile-hero glass-card">
+          <div class="profile-avatar" data-avatar>🦁</div>
+          <div class="profile-main"><p>רמת שחקן <b data-player-level>1</b></p><h2 id="profile-name">הכוכב שלנו</h2><div class="xp-row"><span>XP</span><div class="progress-track"><i data-xp-bar></i></div><b data-xp-text>0/100</b></div></div>
+          <div class="streak-chip">🔥 <b data-streak>0</b> ימים</div>
         </div>
-        <div id="letter-map" class="letter-map" aria-label="אותיות האלף בית"></div>
-        <button class="album-shortcut" data-action="album"><span>🏆</span> אלבום האותיות שלי</button>
-      </section>
-
-      <section class="screen party-screen" data-screen="party">
-        <header class="game-header transparent-header">
-          <button class="round-button" data-action="map" aria-label="חזרה לארץ האותיות">→</button>
-          <div class="star-counter"><span>⭐</span><b data-stars>0</b></div>
-          <button class="round-button sound-toggle" data-action="sound" aria-label="הפעלת קול">🔊</button>
-        </header>
-        <div class="party-room" id="party-room">
-          <div class="party-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="party-copy"><p>🎉 היום חוגגים יום הולדת ל...</p><h2>אות א׳!</h2></div>
-          <button class="letter-character" data-action="speak-letter" aria-label="השמעת האות אלף">
-            <span class="character-crown">♛</span><strong>א</strong><span class="eye eye-right"></span><span class="eye eye-left"></span><span class="smile"></span>
-          </button>
-          <p class="speech-bubble">עזרו לי להכין את המסיבה!</p>
-          <div class="game-path" id="game-path"></div>
+        <div class="stats-grid">
+          <article><span>⭐</span><b data-total-stars>0</b><small>כוכבים</small></article>
+          <article><span>🔤</span><b data-learned>0</b><small>אותיות</small></article>
+          <article><span>🎯</span><b data-activities>0</b><small>פעילויות</small></article>
         </div>
+        <div class="continue-card glass-card"><div><small>המסע הבא שלך</small><h2>יום ההולדת של א׳</h2><p id="continue-copy">רמה 1 מחכה לך</p></div><div class="mini-letter">א</div><button class="big-button yellow-button" data-action="levels">ממשיכים לשחק</button></div>
+        <nav class="dashboard-nav">
+          <button data-action="letters"><span>🔤</span>ארץ האותיות</button>
+          <button data-action="collection"><span>🎁</span>האוסף שלי</button>
+          <button data-action="parent"><span>👨‍👩‍👧</span>אזור הורה</button>
+          <button data-action="logout"><span>🚪</span>התנתקות</button>
+        </nav>
       </section>
 
-      <section class="screen mini-game-screen" data-screen="balloons">
-        <header class="game-header compact"><button class="round-button" data-action="party">→</button><div class="progress-dots" data-progress="balloons"></div><div class="star-counter"><span>⭐</span><b data-stars>0</b></div></header>
-        <div class="instruction-card"><span class="instruction-icon">🎈</span><div><small>משחק 1</small><h2>פוצצים את א׳!</h2><p>לחצו רק על בלונים עם א׳</p></div><button class="voice-button" data-speak="לחצו רק על בלונים עם האות אלף" aria-label="השמעת ההוראה">🔊</button></div>
-        <div id="balloon-field" class="balloon-field"></div>
-        <div class="goal-pill">נשארו <b id="balloons-left">5</b> בלונים</div>
+      <section class="screen letters-screen" data-screen="letters">
+        <header class="screen-header"><button class="icon-button" data-action="dashboard">→</button><div><small>בוחרים מסיבה</small><h2>ארץ האותיות</h2></div><button class="icon-button" data-action="sound">🔊</button></header>
+        <div class="map-intro glass-card"><span>🎈</span><div><h3>מי חוגגת היום?</h3><p>רק א׳ פתוחה בינתיים</p></div></div>
+        <div id="letter-map" class="letter-map"></div>
       </section>
 
-      <section class="screen mini-game-screen gifts-screen" data-screen="gifts">
-        <header class="game-header compact"><button class="round-button" data-action="party">→</button><div class="progress-dots" data-progress="gifts"></div><div class="star-counter"><span>⭐</span><b data-stars>0</b></div></header>
-        <div class="instruction-card"><span class="instruction-icon">🎁</span><div><small>משחק 2</small><h2>המתנות של א׳</h2><p>הכניסו לקופסה דברים שמתחילים בא׳</p></div><button class="voice-button" data-speak="הכניסו לקופסה רק דברים שמתחילים באות אלף" aria-label="השמעת ההוראה">🔊</button></div>
-        <div id="gift-items" class="gift-items"></div>
-        <div id="gift-box" class="gift-box" aria-label="קופסת המתנות של האות א"><span class="box-lid"></span><strong>א</strong><small>המתנות שלי</small></div>
-        <div class="goal-pill">אספנו <b id="gifts-found">0</b> מתוך 3</div>
+      <section class="screen levels-screen" data-screen="levels">
+        <header class="screen-header"><button class="icon-button" data-action="dashboard">→</button><div><small>יום ההולדת של</small><h2>האות א׳</h2></div><div class="stars-chip">⭐ <b data-total-stars>0</b></div></header>
+        <div class="level-letter-stage"><button class="letter-character" data-audio="name" aria-label="השמעת שם האות"><strong>א</strong><span class="eye right"></span><span class="eye left"></span><span class="smile"></span></button><p>עברו את כל התחנות והכינו לי מסיבה!</p></div>
+        <div class="road-wrap"><div id="level-road" class="level-road"></div></div>
       </section>
 
-      <section class="screen mini-game-screen tracing-screen" data-screen="tracing">
-        <header class="game-header compact"><button class="round-button" data-action="party">→</button><div class="progress-dots" data-progress="tracing"></div><div class="star-counter"><span>⭐</span><b data-stars>0</b></div></header>
-        <div class="instruction-card"><span class="instruction-icon">✍️</span><div><small>משחק 3</small><h2>כותבים א׳</h2><p>עברו עם האצבע על המסלול</p></div><button class="voice-button" data-speak="עברו עם האצבע על הקווים של האות אלף" aria-label="השמעת ההוראה">🔊</button></div>
-        <div class="trace-card">
-          <canvas id="trace-canvas" aria-label="לוח ציור לתרגול האות א"></canvas>
-          <div class="trace-hint" aria-hidden="true">☝</div>
-        </div>
-        <button class="small-button" data-action="clear-trace">מנקים ומנסים שוב</button>
-        <div class="trace-progress"><span id="trace-progress-bar"></span></div>
+      <section class="screen game-screen" data-screen="meet">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>👋</span><div><small>רמה 1</small><h2>מכירים את א׳</h2><p>לחצו, הקשיבו וגלו</p></div><button class="voice-button" data-instruction="meet">🔊</button></div>
+        <div class="meet-stage glass-card"><div class="giant-letter">א</div><div class="meet-actions"><button data-meet="name"><span>👂</span><b>שם האות</b><small>אָלֶף</small></button><button data-meet="sound"><span>🎵</span><b>הצליל שלה</b><small>אַ</small></button><button data-meet="word"><span>🍉</span><b>מילה</b><small>אבטיח</small></button></div></div>
       </section>
 
-      <section class="screen mini-game-screen hidden-screen" data-screen="hidden">
-        <header class="game-header compact"><button class="round-button" data-action="party">→</button><div class="progress-dots" data-progress="hidden"></div><div class="star-counter"><span>⭐</span><b data-stars>0</b></div></header>
-        <div class="instruction-card"><span class="instruction-icon">🔎</span><div><small>משחק 4</small><h2>איפה א׳ מתחבאת?</h2><p>מצאו 3 דברים שמתחילים בא׳</p></div><button class="voice-button" data-speak="מצאו בחדר שלושה דברים שמתחילים באות אלף" aria-label="השמעת ההוראה">🔊</button></div>
-        <div id="hidden-room" class="hidden-room"></div>
-        <div class="goal-pill">מצאנו <b id="hidden-found">0</b> מתוך 3</div>
+      <section class="screen game-screen" data-screen="balloons">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>🎈</span><div><small>רמה 2</small><h2>מוצאים את א׳</h2><p>פוצצו רק בלונים עם א׳</p></div><button class="voice-button" data-instruction="balloons">🔊</button></div>
+        <div id="balloon-field" class="balloon-field"></div><div class="goal-pill">נשארו <b id="balloons-left">5</b></div>
+      </section>
+
+      <section class="screen game-screen" data-screen="gifts">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>🎁</span><div><small>רמה 3</small><h2>מה מתחיל בא׳?</h2><p>בחרו שלוש מתנות</p></div><button class="voice-button" data-instruction="gifts">🔊</button></div>
+        <div id="gift-items" class="choice-grid"></div><div id="gift-box" class="gift-box"><span></span><strong>א</strong><small>המתנות שלי</small></div><div class="goal-pill">אספנו <b id="gifts-found">0</b> מתוך 3</div>
+      </section>
+
+      <section class="screen game-screen" data-screen="listening">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>🔊</span><div><small>רמה 4</small><h2>שומעים ומזהים</h2><p>הקשיבו ובחרו אות</p></div><button class="voice-button" data-instruction="listening">🔊</button></div>
+        <div class="listen-stage glass-card"><button id="listen-play" class="listen-button">▶<small>משמיעים שוב</small></button><div id="listen-options" class="letter-options"></div><p id="listen-counter">שאלה 1 מתוך 3</p></div>
+      </section>
+
+      <section class="screen game-screen" data-screen="tracing">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>✍️</span><div><small>רמה 5</small><h2>כותבים א׳</h2><p>עברו עם האצבע על המסלול</p></div><button class="voice-button" data-instruction="tracing">🔊</button></div>
+        <div class="trace-card"><canvas id="trace-canvas"></canvas><div class="trace-hint">☝</div></div><button class="small-button" data-action="clear-trace">מנקים ומנסים שוב</button><div class="trace-progress"><i id="trace-progress-bar"></i></div>
+      </section>
+
+      <section class="screen game-screen" data-screen="hidden">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card"><span>🔎</span><div><small>רמה 6</small><h2>אתגר החיפוש</h2><p>מצאו שלושה דברים של א׳</p></div><button class="voice-button" data-instruction="hidden">🔊</button></div>
+        <div id="hidden-room" class="hidden-room"></div><div class="goal-pill">מצאנו <b id="hidden-found">0</b> מתוך 3</div>
+      </section>
+
+      <section class="screen game-screen" data-screen="challenge">
+        <div class="game-top"><button class="icon-button" data-action="levels">→</button><div class="game-progress"><i></i><i></i><i></i></div><div class="stars-chip">⭐ <b data-round-stars>3</b></div></div>
+        <div class="instruction-card challenge-head"><span>🎂</span><div><small>רמה 7</small><h2>מבחן יום ההולדת</h2><p>שלוש שאלות בלי רמזים</p></div><button class="voice-button" data-instruction="challenge">🔊</button></div>
+        <div id="challenge-card" class="challenge-card glass-card"></div>
+      </section>
+
+      <section class="screen result-screen" data-screen="result">
+        <div class="result-card glass-card"><p class="eyebrow">התחנה הושלמה!</p><div class="result-icon" id="result-icon">🎈</div><h2 id="result-title">כל הכבוד!</h2><div id="result-stars" class="result-stars">⭐⭐⭐</div><p id="result-message">הרווחת כוכבים ו־XP</p><div class="reward-reveal" id="reward-reveal"></div><button class="big-button yellow-button" data-action="result-next">ממשיכים בדרך</button></div>
       </section>
 
       <section class="screen finale-screen" data-screen="finale">
-        <div class="finale-rays" aria-hidden="true"></div>
-        <div class="finale-content">
-          <p class="eyebrow">כל המשחקים הושלמו!</p><h2>מזל טוב לאות א׳!</h2>
-          <div class="medal"><span class="medal-star">★</span><strong>א</strong><small>אלופת האותיות</small></div>
-          <p>למדת להכיר את א׳!</p><div class="final-stars">⭐⭐⭐⭐</div>
-          <button class="big-button yellow-button" data-action="album">לאלבום שלי 🏆</button>
-          <button class="text-button" data-action="party">משחקים שוב</button>
-        </div>
+        <div class="finale-rays"></div><div class="finale-card glass-card"><p class="eyebrow">כל שבע הרמות הושלמו!</p><h2>מזל טוב לאות א׳!</h2><div class="medal"><span>★</span><strong>א</strong><small>אלופת האותיות</small></div><p>למדת לזהות, לשמוע ולכתוב את א׳</p><div class="result-stars">🎈 ⭐ 🎂 ⭐ 🎁</div><button class="big-button yellow-button" data-action="dashboard">חוזרים הביתה</button></div>
       </section>
 
-      <section class="screen album-screen" data-screen="album">
-        <header class="game-header"><button class="round-button" data-action="map">→</button><div class="header-title"><small>ההישגים שלי</small><strong>אלבום האותיות</strong></div><button class="round-button sound-toggle" data-action="sound">🔊</button></header>
-        <div class="album-hero"><span>🏆</span><div><h2>כל הכבוד!</h2><p id="album-message">המסע רק מתחיל</p></div></div>
-        <div id="album-grid" class="album-grid"></div>
-        <button class="big-button pink-button album-play" data-action="map">ממשיכים לשחק</button>
+      <section class="screen collection-screen" data-screen="collection">
+        <header class="screen-header"><button class="icon-button" data-action="dashboard">→</button><div><small>הפרסים שלי</small><h2>האוסף שלי</h2></div><div class="stars-chip">🎁</div></header><div id="collection-grid" class="collection-grid"></div>
+      </section>
+
+      <section class="screen parent-screen" data-screen="parent">
+        <header class="screen-header"><button class="icon-button" data-action="dashboard">→</button><div><small>מבט קצר</small><h2>אזור הורה</h2></div><div class="stars-chip">👨‍👩‍👧</div></header>
+        <div class="parent-summary glass-card"><h3 id="parent-child">ההתקדמות של הילד</h3><div class="parent-progress"><div class="progress-track"><i id="parent-progress-bar"></i></div><b id="parent-progress-text">0%</b></div></div>
+        <div id="parent-stats" class="stats-grid parent-stats"></div><div class="parent-levels glass-card"><h3>כוכבים לפי פעילות</h3><div id="parent-level-list"></div></div><p class="parent-note">הנתונים נשמרים רק במכשיר הזה ואינם נשלחים לשרת.</p>
+      </section>
+
+      <section class="screen avatar-screen" data-screen="avatar">
+        <header class="screen-header"><button class="icon-button" data-action="dashboard">→</button><div><small>החבר למסע</small><h2>בוחרים אווטאר</h2></div><div class="stars-chip">✨</div></header><div id="profile-avatars" class="avatar-gallery glass-card"></div>
       </section>
     </main>
 
+    <div id="level-up" class="level-up" aria-hidden="true"><span>🌟</span><h2>עלית רמה!</h2><p id="level-up-copy">רמת שחקן 2</p></div>
     <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
     <div id="toast" class="toast" role="status"></div>
+    <script src="./data.js"></script>
+    <script src="./services.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
